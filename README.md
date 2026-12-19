@@ -13,7 +13,8 @@ Run this commands for this:
 
 verify the connection using this:
 1. SELECT current_database();
-Now that the setup is done for the database so lets go to the copilot Chat to play with this and start outproject:
+
+Now that the setup is done for the database so lets go to the copilot Chat to play with this and start our project:
 
 1. Prompt:
 -- i want you to access my neon postgreSQL and log into my walmart_db and do the following actions:
@@ -21,7 +22,7 @@ Now that the setup is done for the database so lets go to the copilot Chat to pl
 First create a RAW schema
 Then inside my RAW schema create tables using my @walmart_schema.sql script
 
-as it asked me to allow many permission and i checked every single permission i got  and allowed them after that the six tables were created successfully
+output: as it asked me to allow many permission and i checked every single permission i got  and allowed them after that the six tables were created successfully
 
 prompt 2:perfect you have created the six tables so good job;
 Now do the following tasks:
