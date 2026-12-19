@@ -21,4 +21,23 @@ Now that the setup is done for the database so lets go to the copilot Chat to pl
 First create a RAW schema
 Then inside my RAW schema create tables using my @walmart_schema.sql script
 
-as it asked me to allow many permission and i checked every single permission i got the six tables
+as it asked me to allow many permission and i checked every single permission i got  and allowed them after that the six tables were created successfully
+
+prompt 2:perfect you have created the six tables so good job;
+Now do the following tasks:
+- There are 6 csv files in this location walmart_dataset/data  folder
+- Now map this csv files with the tables created before
+- insert all the data inside the csv file into the tables inside the raw schema using '/copy' methos maybe
+
+output: 
+Loaded the six CSVs into their matching tables in raw using PostgreSQL COPY. The import completed in one transaction, and database row counts verified:
+
+Table	Rows
+customers	2,000
+stores	25
+products	500
+employees	250
+orders	10,000
+order_items	30,021
+Total	42,79
+
