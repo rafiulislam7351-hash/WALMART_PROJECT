@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+.neon
+node_modules/
+
+# Environments
+.env
+neon.ts
+package-lock.json
+package.json
