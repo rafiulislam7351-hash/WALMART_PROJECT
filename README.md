@@ -16,3 +16,9 @@ verify the connection using this:
 Now that the setup is done for the database so lets go to the copilot Chat to play with this and start outproject:
 
 1. Prompt:
+-- i want you to access my neon postgreSQL and log into my walmart_db and do the following actions:
+
+First create a RAW schema
+Then inside my RAW schema create tables using my @walmart_schema.sql script
+
+as it asked me to allow many permission and i checked every single permission i got the six tables
