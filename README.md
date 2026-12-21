@@ -49,4 +49,6 @@ Total	42,79
 
 - next we logged in to Databricks for it's Spark capabilities, unity catalog, it's inclusiveness, SDP and lakehouse capabilities and many more
 
--
+- got the neon_postgre_db connection string using : neonctl connection-string --database-name walmart_db
+
+- Now gonna use the ingest-data function in Databricks and choose postgre to ingest all the data from raw schema
