@@ -42,3 +42,11 @@ orders	10,000
 order_items	30,021
 Total	42,79
 
+## extra Details: The game.py was created because i was bored at that time and was confused on how to proced further in my project so don't mind it
+
+- Next we created a fork database from walmart_db so that anyone workking on this can only access this forked database which is also a kind of cloned database
+- we donot want any modification to be done at our primary database
+
+- next we logged in to Databricks for it's Spark capabilities, unity catalog, it's inclusiveness, SDP and lakehouse capabilities and many more
+
+-
