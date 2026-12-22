@@ -51,4 +51,6 @@ Total	42,79
 
 - got the neon_postgre_db connection string using : neonctl connection-string --database-name walmart_db
 
-- Now gonna use the ingest-data function in Databricks and choose postgre to ingest all the data from raw schema
+- used databricks CLi to create the secret scope for username & password
+- Then used a Notebook to create script for connecting with the neonDB
+- used jdbc format in The notebook.....for reference take a look at the secret notebook:https://dbc-9d228c3b-a78d.cloud.databricks.com/editor/notebooks/3728464351912337?o=7474649165283064
