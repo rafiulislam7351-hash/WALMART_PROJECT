@@ -55,4 +55,31 @@ Total	42,79
 - Then used a Notebook to create script for connecting with the neonDB
 - used jdbc format in The notebook.....for reference take a look at the secret notebook:https://dbc-9d228c3b-a78d.cloud.databricks.com/editor/notebooks/3728464351912337?o=7474649165283064
 
--
+- proposed matadata driven load:
+## Proposed Metadata Structure
+
+| Column Name | Description | Example |
+|---|---|---|
+| Client_Name | Identifies the client or source entity being processed. | Walmart |
+| Region | Specifies the client's geographical region. | Europe |
+| Time_Zone | Client's local time zone, used for scheduling. | Europe/London |
+| Execution_Frequency | Defines how often the client's pipeline should execute. | 4 hours |
+| Status | Indicates whether the client is active for pipeline execution. | Active |
+
+### Proposed Execution Logic
+
+1. A single pipeline schedule runs hourly in UTC.
+2. Retrieve all client metadata.
+3. Convert the current UTC time into each client's local time zone.
+4. Check whether the client's configured execution frequency is due.
+5. Filter eligible clients based on their execution schedule and status.
+6. Use a `ForEach` activity to execute ingestion for each eligible client.
+
+### Scheduling Considerations
+
+- Use UTC as the central scheduling reference.
+- Account for Daylight Saving Time (DST) through time-zone conversion.
+- Keep execution frequency configurable through metadata.
+- Use Azure Monitor and Log Analytics for monitoring.
+- Use Logic Apps for detailed failure notifications.
+
