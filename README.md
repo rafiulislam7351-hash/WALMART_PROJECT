@@ -83,3 +83,54 @@ Total	42,79
 - Use Azure Monitor and Log Analytics for monitoring.
 - Use Logic Apps for detailed failure notifications.
 
+# Walmart Data Engineering – Bronze Ingestion & Validation
+
+## 1. Data Source
+- Used Neon PostgreSQL as the source database.
+- Connected Databricks to Neon using JDBC.
+- Extracted six tables from the `raw` schema:
+  customers, employees, order_items, orders, products, stores.
+
+## 2. Bronze Ingestion
+- Implemented timestamp-based incremental ingestion using `updated_timestamp`.
+- Performed an initial full load because no previous watermarks existed.
+- Added a 5-minute lookback window to capture late-arriving updates.
+- Added three ingestion metadata columns:
+  - `ingestion_timestamp`: ingestion time.
+  - `source_system`: source database identifier.
+  - `batch_id`: unique ingestion batch identifier.
+- Stored data as managed Delta tables in the `bronze` schema.
+- Used Delta `MERGE` to insert new records and update existing records based on primary keys.
+- Preserved inactive records using `is_active`.
+
+## 3. Watermark Management
+- Created `control.ingestion_watermarks` to track ingestion progress.
+- Maintained a separate watermark for each source table.
+- Stored the last successful watermark, batch ID, execution status, timestamp, and processed record count.
+- Advanced the watermark only after a successful Bronze write or merge.
+
+## 4. Data Validation
+Validated all six Bronze tables against Neon PostgreSQL by checking:
+- Source-to-Bronze record counts.
+- Primary key uniqueness and duplicate records.
+- Null primary keys.
+- Null `updated_timestamp` values.
+- Inactive record preservation.
+- Ingestion metadata completeness.
+- Watermark control-table entries and execution status.
+- Batch ID distribution.
+
+## 5. Architecture
+
+Neon PostgreSQL → JDBC → Databricks Bronze Delta → Control Table
+
+**Initial dataset:** 42,796 records across six tables.
+
+**CDC classification:** Timestamp-based incremental ingestion (CDC-style), not transaction-log-based CDC. Hard deletes are not automatically captured.
+
+## 6. Next Steps
+- Validate incremental inserts and updates with a second execution.
+- Build Silver transformations and data quality rules.
+- Implement Gold business-ready tables.
+- Introduce Airflow for orchestration.
+- Transfer Gold datasets to Microsoft Fabric.
