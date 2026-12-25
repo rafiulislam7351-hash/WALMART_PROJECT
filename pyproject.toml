@@ -7,7 +7,9 @@ authors = [
     { name = "Rafiul Islam", email = "rafiulislam7351@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pygame>=2.6.1",
+]
 
 [project.scripts]
 walmart-project = "walmart_project:main"
