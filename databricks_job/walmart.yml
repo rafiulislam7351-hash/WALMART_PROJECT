@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    Walmart_Pipeline:
+      name: Walmart_Pipeline
+      email_notifications:
+        on_failure:
+          - rafiulislam7351@outlook.com
+        on_duration_warning_threshold_exceeded:
+          - rafiulislam7351@outlook.com
+      timeout_seconds: 600
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: 600
+      tasks:
+        - task_key: bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/rafiulislam7351@gmail.com/DatabricksJDBCingestion
+            source: WORKSPACE
+      git_source:
+        git_url: https://github.com/rafiulislam7351-hash/WALMART_PROJECT/tree/master
+        git_provider: gitHub
+        git_branch: tree/master
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/rafiulislam7351@gmail.com
