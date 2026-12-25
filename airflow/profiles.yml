@@ -1,0 +1,11 @@
+walmart:
+  outputs:
+    dev:
+      catalog: walmart
+      host: your-databricks-host
+      http_path: your-databricks-http-path
+      schema: silver
+      threads: 1
+      token: your-databricks-token
+      type: databricks
+  target: dev
