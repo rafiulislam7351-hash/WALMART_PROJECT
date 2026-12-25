@@ -1,0 +1,26 @@
+
+models:
+  - name: products_technical
+    description: "Transforms raw product data from the Bronze layer into a structured format suitable for analysis."
+
+    columns:
+      - name: product_id
+        description: "Unique identifier for each product."
+        data_tests:
+          - unique:
+              config:
+                where: "price > 0"
+
+          - not_null:
+              config:
+                where: "price > 0"
+
+  - name: order_technical
+    description: "Transforms raw order data from the Bronze layer into a structured format suitable for analysis."
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
