@@ -1,0 +1,10 @@
+snapshots:
+  - name: dim_products
+    relation: ref('eph_products')
+    config:
+      database: walmart
+      schema: gold
+      strategy: timestamp
+      unique_key: product_id
+      updated_at: product_updated_timestamp
+      dbt_valid_to_current: Null
