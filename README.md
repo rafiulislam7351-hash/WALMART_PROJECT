@@ -470,7 +470,7 @@ A simplified representation of the project organization:
 WALMART_PROJECT/
 │
 ├── dags/
-│   └── walmart_pipeline_dag.py
+│   └── Orchestrate.py
 │
 ├── models/
 │   ├── src/
